@@ -7,6 +7,7 @@ import cors from "cors";
 
 import authRoutes from "./routes/auth.js";
 import databaseRoutes from "./routes/database.js";
+import userRoutes from "./routes/user";
 
 export const app = express();
 const port = process.env.PORT || 3000;
@@ -20,7 +21,8 @@ app.get("/", (req, res) => {
 });
 
 // app.use("/auth", authRoutes);
-// app.use("/", databaseRoutes);
+app.use("/", databaseRoutes);
+app.use("/", userRoutes);
 
 app.listen(port, () => {
   console.log(`Server is running on port ${port}`);

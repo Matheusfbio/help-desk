@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { prisma } from "../lib/prisma.js";
+import { prisma } from "../lib/prisma";
 
 const router = Router();
 
@@ -12,11 +12,7 @@ router.get("/test-db", async (req, res) => {
       .status(500)
       .json({ error: "Database connection failed", details: error });
   }
-});
-
-router.get("/users", async (req, res) => {
-  const users = await prisma.users.findMany();
-  res.json(users);
+  prisma.$disconnect();
 });
 
 export default router;

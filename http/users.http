@@ -1,0 +1,29 @@
+GET http://localhost:3000/ HTTP/1.1
+
+###
+
+GET http://localhost:3000/users HTTP/1.1
+
+###
+
+POST http://localhost:3000/users HTTP/1.1
+content-type: application/json
+
+{
+    "name": "Matheus Fabio",
+    "email": "matheus@test.com",
+    "password": "Alegri@18",
+    "role": "USER"
+}
+
+###
+
+PATCH  http://localhost:3000/users/693e39d9-bd26-4746-88c5-431fc9723ce3 HTTP/1.1
+content-type: application/json
+
+{
+    "name": "Matheus Lima",
+    "email": "Lima@test.com",
+    "password": "Alegri@18",
+    "role": "ADMIN"
+}
