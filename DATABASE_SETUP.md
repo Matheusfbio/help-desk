@@ -40,3 +40,18 @@ docker exec helpdesk-db psql -U helpdesk -d helpdesk -c '\l'
    - `ports` (se necessário)
 
 2. Execute: `docker-compose up -d`
+
+---
+
+# Tornar o usuário helpdesk proprietário do banco
+
+docker exec helpdesk-db psql -U postgres -c "ALTER DATABASE helpdesk OWNER TO helpdesk;"
+
+# Conceder todas as permissões no schema public
+
+docker exec helpdesk-db psql -U postgres -d helpdesk -c "GRANT ALL ON SCHEMA public TO helpdesk;"
+
+# Conceder permissões em tabelas e sequências existentes
+
+docker exec helpdesk-db psql -U postgres -d helpdesk -c "GRANT ALL PRIVILEGES ON ALL TABLES IN SCHEMA public TO helpdesk;"
+docker exec helpdesk-db psql -U postgres -d helpdesk -c "GRANT ALL PRIVILEGES ON ALL SEQUENCES IN SCHEMA public TO helpdesk;"

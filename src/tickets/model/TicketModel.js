@@ -1,5 +1,3 @@
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
 class TicketModel {
     tickets = [];
     createTicket(title, description, ownerId) {
@@ -27,5 +25,4 @@ class TicketModel {
         return this.tickets.filter((ticket) => ticket.ownerId === ownerId);
     }
 }
-exports.default = TicketModel;
-//# sourceMappingURL=TicketModel.js.map
+export default TicketModel;

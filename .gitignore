@@ -1,4 +1,12 @@
+*.d.ts
+*.js.map
+*.d.ts.map
+*.js
+!server.js
 node_modules/
+dist/
+build/
 .env
-docker-compose.yml
-/generated/prisma
+/src/generated/prisma
+
+/src/generated/prisma

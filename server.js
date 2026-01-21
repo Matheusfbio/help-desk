@@ -1,22 +1,20 @@
-"use strict";
-var __importDefault = (this && this.__importDefault) || function (mod) {
-    return (mod && mod.__esModule) ? mod : { "default": mod };
-};
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.app = void 0;
-const dotenv_1 = __importDefault(require("dotenv"));
-dotenv_1.default.config();
-const express_1 = __importDefault(require("express"));
-const body_parser_1 = __importDefault(require("body-parser"));
-const cors_1 = __importDefault(require("cors"));
-exports.app = (0, express_1.default)();
+import dotenv from "dotenv";
+dotenv.config();
+import express from "express";
+import bodyParser from "body-parser";
+import cors from "cors";
+import authRoutes from "./routes/auth.js";
+import databaseRoutes from "./routes/database.js";
+export const app = express();
 const port = process.env.PORT || 3000;
-exports.app.get("/", (req, res) => {
-    res.send("Hello, World!");
+app.use(bodyParser.json());
+app.use(express.json());
+app.use(cors());
+app.get("/", (req, res) => {
+    res.send("Welcome to the Help-desk!");
 });
-exports.app.listen(port, () => {
+app.use("/auth", authRoutes);
+app.use("/", databaseRoutes);
+app.listen(port, () => {
     console.log(`Server is running on port ${port}`);
 });
-exports.app.use(body_parser_1.default.json());
-exports.app.use((0, cors_1.default)());
-//# sourceMappingURL=server.js.map
