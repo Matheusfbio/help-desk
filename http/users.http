@@ -1,11 +1,13 @@
-GET http://localhost:3000/ HTTP/1.1
+
+
+GET http://localhost:3000/test-db HTTP/1.1
 
 ###
+
 
 GET http://localhost:3000/users HTTP/1.1
 
 ###
-
 POST http://localhost:3000/users HTTP/1.1
 content-type: application/json
 
@@ -15,6 +17,9 @@ content-type: application/json
     "password": "Alegri@18",
     "role": "USER"
 }
+
+###
+DELETE  http://localhost:3000/users/ HTTP/1.1
 
 ###
 

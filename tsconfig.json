@@ -4,6 +4,25 @@
     // File Layout
     "rootDir": "./src",
     "outDir": "./dist",
+    "ignoreDeprecations": "6.0",
+    "baseUrl": "./src",
+    "paths": {
+      "@config/*": [
+        "config/*"
+      ],
+      "@middlewares/*": [
+        "middlewares/*"
+      ],
+      "@controllers/*": [
+        "controllers/*"
+      ],
+      "@routes/*": [
+        "routes/*"
+      ],
+      "@utils/*": [
+        "utils/*"
+      ]
+    },
     // Environment Settings
     // See also https://aka.ms/tsconfig/module
     "module": "commonjs",

@@ -1,19 +1,56 @@
-### Install ts dependencies
+# Instalação de Dependências - Help Desk
 
-npm install --save-dev typescript @types/node @types/express
+## Pré-requisitos
 
-## npx tsc --init
+- Node.js (versão 18 ou superior)
+- npm ou yarn
+- PostgreSQL
 
-### Install dev dependencies
+## Instalação Completa
 
-npm install --save-dev nodemon
+### 1. Instalar todas as dependências
 
-### Install production dependencies
+```bash
+npm install
+```
 
-npm install express pg bcrypt dotenv jsonwebtoken
+### 2. Dependências de Produção
 
-### Install type definitions
+```bash
+npm install express @prisma/client @prisma/adapter-pg bcrypt cors dotenv jsonwebtoken pg
+```
 
-npm install --save-dev @types/pg @types/bcrypt @types/jsonwebtoken
+### 3. Dependências de Desenvolvimento
 
----
+```bash
+npm install --save-dev typescript @types/node @types/express @types/bcrypt @types/cors @types/jsonwebtoken @types/pg nodemon prisma ts-node tsx
+```
+
+### 4. Configurar TypeScript
+
+```bash
+npx tsc --init
+```
+
+### 5. Configurar Prisma
+
+```bash
+npx prisma generate
+npx prisma migrate dev
+```
+
+## Scripts Disponíveis
+
+- `npm run dev` - Executar em modo desenvolvimento
+- `npm run build` - Compilar TypeScript
+- `npm start` - Executar aplicação
+
+## Variáveis de Ambiente
+
+Crie um arquivo `.env` com:
+
+```
+DATABASE_URL="postgresql://usuario:senha@localhost:5432/helpdesk"
+JWT_SECRET="sua_chave_secreta"
+PORT=3000
+```
