@@ -1,5 +1,5 @@
-import authConfig from "../config/auth.config";
-import Send from "../utils/response.utils";
+import authConfig from "@config/auth.config";
+import Send from "@utils/response.utils";
 import { NextFunction, Request, Response } from "express";
 import jwt from "jsonwebtoken";
 
