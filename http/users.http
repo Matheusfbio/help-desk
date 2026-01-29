@@ -5,30 +5,37 @@ GET http://localhost:3000/test-db HTTP/1.1
 ###
 
 
-GET http://localhost:3000/users HTTP/1.1
+GET http://localhost:3000/api/user/info HTTP/1.1
+Cookie: accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiJkZjY2ODVjZS1iOTI4LTRiYjgtOWFlNC03YjIxN2RmYzdkNzciLCJpYXQiOjE3Njk2NjA0MjMsImV4cCI6MTc2OTY2MTMyM30.LdM89373CKo2q0c0cecozqH6f1Ke3HskhSQZj0-quIg
 
 ###
-POST http://localhost:3000/users HTTP/1.1
+POST http://localhost:3000/api/auth/register HTTP/1.1
+content-type: application/json
+
+{
+  "username": "Matheus12",
+  "email": "matheus@example.com",
+  "password": "Password@321",
+  "password_confirmation": "Password@321"
+}
+
+###
+POST http://localhost:3000/api/auth/login HTTP/1.1
+content-type: application/json
+
+{
+  "email": "matheus@example.com",
+  "password": "Password@321"
+}
+
+###
+
+PATCH  http://localhost:3000/users/19f4b25b-511c-469d-830c-a225dd4d8852 HTTP/1.1
 content-type: application/json
 
 {
     "name": "Matheus Fabio",
     "email": "matheus@test.com",
-    "password": "Alegri@18",
-    "role": "USER"
-}
-
-###
-DELETE  http://localhost:3000/users/ HTTP/1.1
-
-###
-
-PATCH  http://localhost:3000/users/693e39d9-bd26-4746-88c5-431fc9723ce3 HTTP/1.1
-content-type: application/json
-
-{
-    "name": "Matheus Lima",
-    "email": "Lima@test.com",
     "password": "Alegri@18",
     "role": "ADMIN"
 }

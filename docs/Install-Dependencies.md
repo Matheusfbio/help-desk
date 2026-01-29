@@ -35,8 +35,33 @@ npx tsc --init
 ### 5. Configurar Prisma
 
 ```bash
-npx prisma generate
 npx prisma migrate dev
+npx prisma generate
+```
+
+🚀 Run Prisma Migrations
+
+After defining your User model in prisma/schema.prisma, you need to run Prisma Migrate to create the necessary tables in your database.
+
+Step1: Run Prisma migrate
+This command will:
+
+Generate a migration file in the prisma/migrations folder.
+Apply the migration to your database, creating the User table.
+
+```bash
+npx prisma migrate dev --name add-user-schema
+```
+
+Step 2: Verify the Migration
+Check the prisma/migrations folder to ensure the migration file was created.
+Open your database (e.g., MySQL, PostgreSQL) and verify that the User table was created with the correct columns.
+
+Step 3: Regenerate the Prisma Client
+After running the migration, regenerate the Prisma Client to ensure it reflects the latest schema changes:
+
+```bash
+npx prisma generate
 ```
 
 ## Scripts Disponíveis

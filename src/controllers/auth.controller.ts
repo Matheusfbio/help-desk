@@ -1,11 +1,11 @@
-import Send from "@utils/response.utils";
-import { prisma } from "db";
+import Send from "../utils/response.utils";
+import { prisma } from "../../lib/prisma";
 import { Request, Response } from "express";
-import authSchema from "validations/auth.schema";
+import authSchema from "../validation/auth.schema";
 import bcrypt from "bcryptjs";
 import { z } from "zod";
 import jwt from "jsonwebtoken";
-import authConfig from "@config/auth.config";
+import authConfig from "../config/auth.config";
 
 class AuthController {
   static login = async (req: Request, res: Response) => {
@@ -69,7 +69,7 @@ class AuthController {
       // 7. Return a successful response with the user's basic information (without sending tokens in the response body)
       return Send.success(res, {
         id: user.id,
-        username: user.username,
+        name: user.name,
         email: user.email,
       });
     } catch (error) {
@@ -99,9 +99,10 @@ class AuthController {
       // 3. Create a new user in the database with hashed password
       const newUser = await prisma.user.create({
         data: {
-          username,
+          name: username,
           email,
           password: hashedPassword,
+          role: "USER",
         },
       });
 
@@ -110,7 +111,7 @@ class AuthController {
         res,
         {
           id: newUser.id,
-          username: newUser.username,
+          name: newUser.name,
           email: newUser.email,
         },
         "User successfully registered.",

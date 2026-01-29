@@ -2,10 +2,10 @@
   // Visit https://aka.ms/tsconfig to read more about this file
   "compilerOptions": {
     // File Layout
-    "rootDir": "./src",
+    "rootDir": "./",
     "outDir": "./dist",
     "ignoreDeprecations": "6.0",
-    "baseUrl": "./src",
+    "baseUrl": "./",
     "paths": {
       "@config/*": [
         "config/*"
@@ -21,6 +21,9 @@
       ],
       "@utils/*": [
         "utils/*"
+      ],
+      "@lib/*": [
+        "lib/*"
       ]
     },
     // Environment Settings
@@ -56,7 +59,7 @@
     "skipLibCheck": true
   },
   "include": [
-    "src/**/*.ts"
+    "**/*.ts"
   ],
   "exclude": [
     "node_modules"
