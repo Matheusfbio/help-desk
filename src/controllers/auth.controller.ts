@@ -6,8 +6,102 @@ import bcrypt from "bcryptjs";
 import { z } from "zod";
 import jwt from "jsonwebtoken";
 import authConfig from "../config/auth.config";
+import { USER_ROLES } from "../types/UserRole";
+
+/**
+ * @swagger
+ * components:
+ *   schemas:
+ *     LoginRequest:
+ *       type: object
+ *       required:
+ *         - email
+ *         - password
+ *       properties:
+ *         email:
+ *           type: string
+ *           format: email
+ *           example: "matheus@example.com"
+ *         password:
+ *           type: string
+ *           example: "Password@321"
+ *     RegisterRequest:
+ *       type: object
+ *       required:
+ *         - username
+ *         - email
+ *         - password
+ *         - password_confirmation
+ *       properties:
+ *         username:
+ *           type: string
+ *           minLength: 6
+ *           maxLength: 20
+ *           example: "Matheus12"
+ *         email:
+ *           type: string
+ *           format: email
+ *           example: "matheus@example.com"
+ *         password:
+ *           type: string
+ *           minLength: 8
+ *           example: "Password@321"
+ *         password_confirmation:
+ *           type: string
+ *           example: "Password@321"
+ *     AuthResponse:
+ *       type: object
+ *       properties:
+ *         ok:
+ *           type: boolean
+ *           example: true
+ *         message:
+ *           type: string
+ *           example: "success"
+ *         data:
+ *           type: object
+ *           properties:
+ *             id:
+ *               type: string
+ *               example: "df6685ce-b928-4bb8-9ae4-7b217dfc7d77"
+ *             name:
+ *               type: string
+ *               example: "Matheus12"
+ *             email:
+ *               type: string
+ *               example: "matheus@example.com"
+ */
 
 class AuthController {
+  /**
+   * @swagger
+   * /api/auth/login:
+   *   post:
+   *     summary: User login
+   *     tags: [Authentication]
+   *     description: Authenticate user with email and password, returns JWT tokens in HttpOnly cookies
+   *     requestBody:
+   *       required: true
+   *       content:
+   *         application/json:
+   *           schema:
+   *             $ref: '#/components/schemas/LoginRequest'
+   *     responses:
+   *       200:
+   *         description: Login successful
+   *         headers:
+   *           Set-Cookie:
+   *             description: JWT tokens set as HttpOnly cookies
+   *             schema:
+   *               type: string
+   *               example: "accessToken=jwt_token; HttpOnly; Secure; SameSite=Strict"
+   *         content:
+   *           application/json:
+   *             schema:
+   *               $ref: '#/components/schemas/AuthResponse'
+   *       500:
+   *         description: Invalid credentials or server error
+   */
   static login = async (req: Request, res: Response) => {
     // Destructure the request body into the expected fields
     const { email, password } = req.body as z.infer<typeof authSchema.login>;
@@ -78,9 +172,32 @@ class AuthController {
       return Send.error(res, null, "Login failed.");
     }
   };
+  /**
+   * @swagger
+   * /api/auth/register:
+   *   post:
+   *     summary: User registration
+   *     tags: [Authentication]
+   *     description: Register a new user account
+   *     requestBody:
+   *       required: true
+   *       content:
+   *         application/json:
+   *           schema:
+   *             $ref: '#/components/schemas/RegisterRequest'
+   *     responses:
+   *       200:
+   *         description: User registered successfully
+   *         content:
+   *           application/json:
+   *             schema:
+   *               $ref: '#/components/schemas/AuthResponse'
+   *       500:
+   *         description: Email already in use or server error
+   */
   static register = async (req: Request, res: Response) => {
     // Destructure the request body into the expected fields
-    const { username, email, password, password_confirmation } =
+    const { username, email, password, password_confirmation, role } =
       req.body as z.infer<typeof authSchema.register>;
 
     try {
@@ -102,7 +219,7 @@ class AuthController {
           name: username,
           email,
           password: hashedPassword,
-          role: "USER",
+          role: role || USER_ROLES.USER,
         },
       });
 
@@ -113,6 +230,7 @@ class AuthController {
           id: newUser.id,
           name: newUser.name,
           email: newUser.email,
+          role: newUser.role,
         },
         "User successfully registered.",
       );
@@ -122,6 +240,32 @@ class AuthController {
       return Send.error(res, null, "Registration failed.");
     }
   };
+  /**
+   * @swagger
+   * /api/auth/logout:
+   *   post:
+   *     summary: User logout
+   *     tags: [Authentication]
+   *     description: Logout user and clear JWT tokens from cookies
+   *     security:
+   *       - cookieAuth: []
+   *     responses:
+   *       200:
+   *         description: Logout successful
+   *         content:
+   *           application/json:
+   *             schema:
+   *               type: object
+   *               properties:
+   *                 ok:
+   *                   type: boolean
+   *                   example: true
+   *                 message:
+   *                   type: string
+   *                   example: "Logged out successfully."
+   *       401:
+   *         description: Unauthorized - invalid or missing token
+   */
   static logout = async (req: Request, res: Response) => {
     try {
       // 1. We will ensure the user is authenticated before running this controller
@@ -150,6 +294,40 @@ class AuthController {
       return Send.error(res, null, "Logout failed.");
     }
   };
+  /**
+   * @swagger
+   * /api/auth/refresh-token:
+   *   post:
+   *     summary: Refresh access token
+   *     tags: [Authentication]
+   *     description: Generate new access token using refresh token
+   *     security:
+   *       - cookieAuth: []
+   *     responses:
+   *       200:
+   *         description: Token refreshed successfully
+   *         headers:
+   *           Set-Cookie:
+   *             description: New access token set as HttpOnly cookie
+   *             schema:
+   *               type: string
+   *         content:
+   *           application/json:
+   *             schema:
+   *               type: object
+   *               properties:
+   *                 ok:
+   *                   type: boolean
+   *                   example: true
+   *                 data:
+   *                   type: object
+   *                   properties:
+   *                     message:
+   *                       type: string
+   *                       example: "Access token refreshed successfully"
+   *       401:
+   *         description: Unauthorized - invalid or missing refresh token
+   */
   static refreshToken = async (req: Request, res: Response) => {
     try {
       const userId = (req as any).userId; // Get userId from the refreshTokenValidation middleware

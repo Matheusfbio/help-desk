@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { UserRole } from "../types/UserRole";
 
 const passwordSchema = z
   .string()
@@ -40,6 +41,10 @@ const register = z
     password_confirmation: z
       .string()
       .min(1, "Password confirmation is required"),
+    role: z
+      .enum([UserRole.USER, UserRole.ADMIN])
+      .optional()
+      .default(UserRole.USER),
   })
   .refine((data) => data.password === data.password_confirmation, {
     path: ["password_confirmation"],

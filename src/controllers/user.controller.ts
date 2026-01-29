@@ -2,7 +2,73 @@ import Send from "../utils/response.utils";
 import { prisma } from "../../lib/prisma";
 import { Request, Response } from "express";
 
+/**
+ * @swagger
+ * components:
+ *   schemas:
+ *     UserInfo:
+ *       type: object
+ *       properties:
+ *         ok:
+ *           type: boolean
+ *           example: true
+ *         message:
+ *           type: string
+ *           example: "success"
+ *         data:
+ *           type: object
+ *           properties:
+ *             user:
+ *               type: object
+ *               properties:
+ *                 id:
+ *                   type: string
+ *                   example: "df6685ce-b928-4bb8-9ae4-7b217dfc7d77"
+ *                 name:
+ *                   type: string
+ *                   example: "Matheus12"
+ *                 email:
+ *                   type: string
+ *                   example: "matheus@example.com"
+ *                 role:
+ *                   type: string
+ *                   enum: [USER, ADMIN]
+ *                   example: "USER"
+ *                 createdAt:
+ *                   type: string
+ *                   format: date-time
+ *                 updatedAt:
+ *                   type: string
+ *                   format: date-time
+ *   securitySchemes:
+ *     cookieAuth:
+ *       type: apiKey
+ *       in: cookie
+ *       name: accessToken
+ */
+
 class UserController {
+  /**
+   * @swagger
+   * /api/user/info:
+   *   get:
+   *     summary: Get current user information
+   *     tags: [User]
+   *     description: Retrieve information about the currently authenticated user
+   *     security:
+   *       - cookieAuth: []
+   *     responses:
+   *       200:
+   *         description: User information retrieved successfully
+   *         content:
+   *           application/json:
+   *             schema:
+   *               $ref: '#/components/schemas/UserInfo'
+   *       401:
+   *         description: Unauthorized - invalid or missing access token
+   *       404:
+   *         description: User not found
+   */
   /**
    * Get the user information based on the authenticated user.
    * The userId is passed from the AuthMiddleware.

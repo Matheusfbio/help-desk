@@ -13,10 +13,11 @@ POST http://localhost:3000/api/auth/register HTTP/1.1
 content-type: application/json
 
 {
-  "username": "Matheus12",
-  "email": "matheus@example.com",
-  "password": "Password@321",
-  "password_confirmation": "Password@321"
+  "username": "Matheus_fabio",
+  "email": "matheusfabio1123rs@gmail.com",
+  "password": "Alegri@18",
+  "password_confirmation": "Alegri@18",
+  "role": "ADMIN"
 }
 
 ###
@@ -30,12 +31,11 @@ content-type: application/json
 
 ###
 
-PATCH  http://localhost:3000/users/19f4b25b-511c-469d-830c-a225dd4d8852 HTTP/1.1
-content-type: application/json
+# PATCH  http://localhost:3000/users/19f4b25b-511c-469d-830c-a225dd4d8852 HTTP/1.1
+# content-type: application/json
 
-{
-    "name": "Matheus Fabio",
-    "email": "matheus@test.com",
-    "password": "Alegri@18",
-    "role": "ADMIN"
-}
+# {
+#     "name": "Matheus Fabio",
+#     "email": "matheus@test.com",
+#     "password": "Alegri@18",
+# }
